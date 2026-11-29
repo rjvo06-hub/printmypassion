@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eingegangene Anfragen – Print My Passion</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/anfragen-liste.js"></script>
+</head>
+<body>
+  <main class="poster-sheet">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <a href="index.html" class="back-link">← Zurück zur Übersicht</a>
+
+    <header>
+      <svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 16 C44 26, 62 52, 72 82 C60 76, 42 54, 28 24 C27 20, 28 17, 30 16 Z" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
+        <line x1="31" y1="19" x2="70" y2="80" stroke="#111111" stroke-width="1.8"/>
+        <line x1="26" y1="78" x2="62" y2="34" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M60 36 L67 27 L73 32 L66 41 Z" fill="#111111"/>
+        <path d="M67 27 C71 21, 79 18, 82 20 C84 23, 79 30, 73 32 Z" stroke="#111111" stroke-width="2.8" fill="#ffffff" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="kicker">Handgemachte Shirts · München</div>
+      <h1>Anfragen-Übersicht</h1>
+      <p class="tagline">
+        Eingetragene Wunschgrößen und Bestellungen anzeigen.
+      </p>
+    </header>
+
+    <section id="gate-section" class="section">
+      <div class="section-head">
+        <span class="section-label">Passwort</span>
+        <span class="section-hint">Zugang prüfen</span>
+      </div>
+
+      <form id="gate-form" class="form-box">
+        <div>
+          <label class="field-label" for="access-password">Passwort eingeben</label>
+          <input id="access-password" class="input-field" type="password" placeholder="Passwort" required>
+        </div>
+
+        <button id="unlock-btn" class="btn-primary" type="submit">
+          Anfragen anzeigen
+        </button>
+      </form>
+    </section>
+
+    <div id="list-status" class="form-status" role="status" aria-live="polite"></div>
+
+    <section id="requests-section" class="section" style="display: none;">
+      <div class="section-head">
+        <span class="section-label">Registrierte Einträge</span>
+        <span id="requests-count" class="section-hint">0 Einträge</span>
+      </div>
+
+      <div class="return-box" style="margin-top: 0; margin-bottom: 10px;">
+        <button id="refresh-btn" class="btn-secondary-outline" type="button">
+          Aktualisieren ↻
+        </button>
+      </div>
+
+      <div id="requests-list" class="requests-list"></div>
+
+      <div class="return-box">
+        <button id="lock-btn" class="btn-secondary-outline" type="button">
+          Ansicht sperren
+        </button>
+      </div>
+    </section>
+
+    <div class="return-box">
+      <a href="index.html" class="btn-secondary-outline btn-link-block">
+        ← Zurück zur Übersicht
+      </a>
+    </div>
+
+    <footer>
+      Danke für deinen Support · printmypassion.werksolutions.de
+    </footer>
+  </main>
+</body>
+</html>
