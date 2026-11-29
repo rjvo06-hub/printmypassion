@@ -48,6 +48,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  async function deleteRequest(id, buttonEl) {
+    if (!id) {
+      showStatus('No se encontró el ID del registro.', true);
+      return;
+    }
+
+    const confirmed = window.confirm('¿Eliminar este registro de la base de datos?');
+    if (!confirmed) return;
+
+    hideStatus();
+    if (buttonEl) {
+      buttonEl.disabled = true;
+      buttonEl.textContent = 'Eliminando...';
+    }
+
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/shirt_requests?id=eq.${encodeURIComponent(id)}`,
+        {
+          method: 'DELETE',
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Prefer': 'return=minimal'
+          }
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      showStatus('✓ Registro eliminado.');
+      await loadRequests();
+    } catch (error) {
+      console.error('Fehler beim Löschen:', error);
+      showStatus('No se pudo eliminar el registro en Supabase.', true);
+      if (buttonEl) {
+        buttonEl.disabled = false;
+        buttonEl.textContent = 'Eliminar';
+      }
+    }
+  }
+
   function renderRequests(items) {
     requestsCount.textContent = `${items.length} ${items.length === 1 ? 'Eintrag' : 'Einträge'}`;
 
@@ -59,8 +103,15 @@ document.addEventListener('DOMContentLoaded', () => {
     requestsList.innerHTML = items
       .map((item) => `
         <article class="saved-summary">
-          <div class="summary-title">
-            Eingetragen am ${escapeHtml(formatDate(item.created_at))} · Status: ${escapeHtml(item.status || 'neu')}
+          <div class="summary-title" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+            <span>${escapeHtml(formatDate(item.created_at))} · ${escapeHtml(item.status || 'neu')}</span>
+            <button
+              type="button"
+              class="mini-copy delete-req-btn"
+              data-id="${escapeHtml(item.id)}"
+            >
+              Eliminar
+            </button>
           </div>
           <div class="summary-row"><span class="summary-key">Name:</span> <span class="summary-val">${escapeHtml(item.customer_name || '—')}</span></div>
           <div class="summary-row"><span class="summary-key">Kontakt:</span> <span class="summary-val">${escapeHtml(item.contact_info || '—')}</span></div>
@@ -71,6 +122,12 @@ document.addEventListener('DOMContentLoaded', () => {
         </article>
       `)
       .join('');
+
+    requestsList.querySelectorAll('.delete-req-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        deleteRequest(btn.dataset.id, btn);
+      });
+    });
   }
 
   async function loadRequests() {
