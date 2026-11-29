@@ -1,199 +1,87 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eingegangene Anfragen – Print My Passion</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/anfragen-liste.js"></script>
+</head>
+<body>
+  <main class="poster-sheet">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
 
-const ACCESS_PASSWORD = 'Lissandra.11';
+    <a href="index.html" class="back-link">← Zurück zur Übersicht</a>
 
-document.addEventListener('DOMContentLoaded', () => {
-  const gateSection = document.getElementById('gate-section');
-  const gateForm = document.getElementById('gate-form');
-  const passwordInput = document.getElementById('access-password');
-  const unlockBtn = document.getElementById('unlock-btn');
-  const requestsSection = document.getElementById('requests-section');
-  const requestsList = document.getElementById('requests-list');
-  const requestsCount = document.getElementById('requests-count');
-  const refreshBtn = document.getElementById('refresh-btn');
-  const lockBtn = document.getElementById('lock-btn');
-  const statusBox = document.getElementById('list-status');
+    <header>
+      <svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 16 C44 26, 62 52, 72 82 C60 76, 42 54, 28 24 C27 20, 28 17, 30 16 Z" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
+        <line x1="31" y1="19" x2="70" y2="80" stroke="#111111" stroke-width="1.8"/>
+        <line x1="26" y1="78" x2="62" y2="34" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M60 36 L67 27 L73 32 L66 41 Z" fill="#111111"/>
+        <path d="M67 27 C71 21, 79 18, 82 20 C84 23, 79 30, 73 32 Z" stroke="#111111" stroke-width="2.8" fill="#ffffff" stroke-linejoin="round"/>
+      </svg>
 
-  let isUnlocked = false;
+      <div class="kicker">Handgemachte Shirts · München</div>
+      <h1>Anfragen-Übersicht</h1>
+      <p class="tagline">
+        Eingetragene Wunschgrößen und Bestellungen anzeigen oder verwalten.
+      </p>
+    </header>
 
-  function escapeHtml(value) {
-    return String(value)
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;')
-      .replaceAll("'", '&#39;');
-  }
+    <section id="gate-section" class="section">
+      <div class="section-head">
+        <span class="section-label">Passwort</span>
+        <span class="section-hint">Zugang prüfen</span>
+      </div>
 
-  function showStatus(message, isError = false) {
-    statusBox.textContent = message;
-    statusBox.classList.toggle('error', isError);
-    statusBox.style.display = 'block';
-  }
+      <form id="gate-form" class="form-box">
+        <div>
+          <label class="field-label" for="access-password">Passwort eingeben</label>
+          <input id="access-password" class="input-field" type="password" placeholder="Passwort" required>
+        </div>
 
-  function hideStatus() {
-    statusBox.style.display = 'none';
-    statusBox.classList.remove('error');
-  }
+        <button id="unlock-btn" class="btn-primary" type="submit">
+          Anfragen anzeigen
+        </button>
+      </form>
+    </section>
 
-  function formatDate(isoString) {
-    if (!isoString) return '—';
-    const date = new Date(isoString);
-    return date.toLocaleString('de-DE', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  }
+    <div id="list-status" class="form-status" role="status" aria-live="polite"></div>
 
-  async function deleteRequest(id, buttonEl) {
-    if (!id) return;
+    <section id="requests-section" class="section" style="display: none;">
+      <div class="section-head">
+        <span class="section-label">Registrierte Einträge</span>
+        <span id="requests-count" class="section-hint">0 Einträge</span>
+      </div>
 
-    const confirmed = window.confirm('¿Seguro que quieres eliminar esta solicitud?');
-    if (!confirmed) return;
+      <div class="return-box" style="margin-top: 0; margin-bottom: 10px;">
+        <button id="refresh-btn" class="btn-secondary-outline" type="button">
+          Aktualisieren ↻
+        </button>
+      </div>
 
-    hideStatus();
-    if (buttonEl) {
-      buttonEl.disabled = true;
-      buttonEl.textContent = 'Wird gelöscht...';
-    }
+      <div id="requests-list" class="requests-list"></div>
 
-    try {
-      const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/shirt_requests?id=eq.${encodeURIComponent(id)}`,
-        {
-          method: 'DELETE',
-          headers: {
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-            'Prefer': 'return=minimal'
-          }
-        }
-      );
+      <div class="return-box">
+        <button id="lock-btn" class="btn-secondary-outline" type="button">
+          Ansicht sperren
+        </button>
+      </div>
+    </section>
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
+    <div class="return-box">
+      <a href="index.html" class="btn-secondary-outline btn-link-block">
+        ← Zurück zur Übersicht
+      </a>
+    </div>
 
-      showStatus('✓ Anfrage gelöscht.');
-      await loadRequests();
-    } catch (error) {
-      console.error('Fehler beim Löschen:', error);
-      showStatus('Konnte Anfrage nicht löschen. Prüfe die DELETE-Policy in Supabase.', true);
-      if (buttonEl) {
-        buttonEl.disabled = false;
-        buttonEl.textContent = 'Löschen';
-      }
-    }
-  }
-
-  function renderRequests(items) {
-    requestsCount.textContent = `${items.length} ${items.length === 1 ? 'Eintrag' : 'Einträge'}`;
-
-    if (!items.length) {
-      requestsList.innerHTML = '<div class="data-box"><div class="field-value">Noch keine Anfragen gespeichert.</div></div>';
-      return;
-    }
-
-    requestsList.innerHTML = items
-      .map((item) => `
-        <article class="saved-summary">
-          <div class="summary-title">
-            Eingetragen am ${escapeHtml(formatDate(item.created_at))} · Status: ${escapeHtml(item.status || 'neu')}
-          </div>
-          <div class="summary-row"><span class="summary-key">Name:</span> <span class="summary-val">${escapeHtml(item.customer_name || '—')}</span></div>
-          <div class="summary-row"><span class="summary-key">Kontakt:</span> <span class="summary-val">${escapeHtml(item.contact_info || '—')}</span></div>
-          <div class="summary-row"><span class="summary-key">Lieferadresse:</span> <span class="summary-val">${escapeHtml(item.shipping_address || '—')}</span></div>
-          <div class="summary-row"><span class="summary-key">Motiv:</span> <span class="summary-val">${escapeHtml(item.design_motif || '—')}</span></div>
-          <div class="summary-row"><span class="summary-key">Größe:</span> <span class="summary-val">${escapeHtml(item.shirt_size || '—')}</span></div>
-          <div class="summary-row"><span class="summary-key">Notizen:</span> <span class="summary-val">${escapeHtml(item.notes || '—')}</span></div>
-          <div class="return-box">
-            <button
-              type="button"
-              class="btn-secondary-outline delete-req-btn"
-              data-id="${escapeHtml(item.id)}"
-            >
-              Löschen
-            </button>
-          </div>
-        </article>
-      `)
-      .join('');
-
-    requestsList.querySelectorAll('.delete-req-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        deleteRequest(btn.dataset.id, btn);
-      });
-    });
-  }
-
-  async function loadRequests() {
-    if (!isUnlocked) return;
-
-    hideStatus();
-    refreshBtn.disabled = true;
-    refreshBtn.textContent = 'Lädt...';
-
-    try {
-      const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/shirt_requests?select=*&order=created_at.desc`,
-        {
-          headers: {
-            'apikey': SUPABASE_ANON_KEY,
-            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-          }
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      const data = await response.json();
-      gateSection.style.display = 'none';
-      requestsSection.style.display = 'block';
-      renderRequests(data);
-    } catch (error) {
-      console.error('Fehler beim Abrufen der Anfragen:', error);
-      showStatus('Fehler beim Laden aus Supabase. Prüfe die SELECT-Policy für anon.', true);
-    } finally {
-      refreshBtn.disabled = false;
-      refreshBtn.textContent = 'Aktualisieren ↻';
-    }
-  }
-
-  gateForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    hideStatus();
-
-    const enteredPassword = passwordInput.value;
-
-    if (enteredPassword !== ACCESS_PASSWORD) {
-      showStatus('Falsches Passwort. Bitte erneut versuchen.', true);
-      passwordInput.focus();
-      return;
-    }
-
-    isUnlocked = true;
-    unlockBtn.disabled = true;
-    unlockBtn.textContent = 'Wird geladen...';
-    gateForm.reset();
-
-    await loadRequests();
-
-    unlockBtn.disabled = false;
-    unlockBtn.textContent = 'Anfragen anzeigen';
-  });
-
-  refreshBtn.addEventListener('click', loadRequests);
-
-  lockBtn.addEventListener('click', () => {
-    isUnlocked = false;
-    requestsList.innerHTML = '';
-    requestsSection.style.display = 'none';
-    gateSection.style.display = 'block';
-    hideStatus();
-  });
-});
+    <footer>
+      Danke für deinen Support · printmypassion.werksolutions.de
+    </footer>
+  </main>
+</body>
+</html>
