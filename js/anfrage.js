@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   confirmBtn.id = 'confirm-save-btn';
   confirmBtn.type = 'button';
   confirmBtn.className = 'btn-primary';
-  confirmBtn.textContent = 'Solicitud confirmar';
+  confirmBtn.textContent = 'Anfrage bestätigen';
 
   const editBtn = document.createElement('button');
   editBtn.id = 'edit-request-btn';
@@ -48,22 +48,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function readFormPayload() {
     return {
+      design_motif: document.getElementById('req-motif').value.trim() || null,
+      shirt_size: document.getElementById('req-size').value || null,
       customer_name: document.getElementById('req-name').value.trim() || null,
       contact_info: document.getElementById('req-contact').value.trim() || null,
       shipping_address: document.getElementById('req-address').value.trim() || null,
-      design_motif: document.getElementById('req-motif').value.trim() || null,
-      shirt_size: document.getElementById('req-size').value || null,
       notes: document.getElementById('req-notes').value.trim() || null
     };
   }
 
   function renderPreview(data, titleText, introText) {
     const rows = [
+      ['Motiv / Modell', data.design_motif || '—'],
+      ['Größe', data.shirt_size || '—'],
       ['Name', data.customer_name || '—'],
       ['Kontakt', data.contact_info || '—'],
       ['Lieferadresse', data.shipping_address || '—'],
-      ['Motiv', data.design_motif || '—'],
-      ['Größe', data.shirt_size || '—'],
       ['Notizen', data.notes || '—']
     ];
 
@@ -90,8 +90,8 @@ document.addEventListener('DOMContentLoaded', () => {
     pendingPayload = readFormPayload();
     renderPreview(
       pendingPayload,
-      'Deine Angaben prüfen',
-      'Bitte prüfe deine Daten und klicke auf „Solicitud confirmar“, um die Anfrage zu speichern.'
+      'Angaben prüfen',
+      'Bitte prüfe deine Daten und klicke auf „Anfrage bestätigen“, um sie zu speichern.'
     );
 
     confirmActions.style.display = 'flex';
@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   editBtn.addEventListener('click', () => {
     confirmActions.style.display = 'none';
     statusBox.style.display = 'none';
-    document.getElementById('req-name')?.focus();
+    document.getElementById('req-motif')?.focus();
   });
 
   confirmBtn.addEventListener('click', async () => {
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
         throw new Error(`HTTP ${response.status}`);
       }
 
-      statusBox.textContent = '✓ Gespeichert! Deine Anfrage wurde erfolgreich bestätigt und gespeichert.';
+      statusBox.textContent = '✓ Gespeichert! Deine Anfrage wurde bestätigt und gespeichert.';
       statusBox.style.display = 'block';
       renderPreview(
         pendingPayload,
@@ -139,14 +139,14 @@ document.addEventListener('DOMContentLoaded', () => {
       );
 
       confirmActions.style.display = 'none';
-      confirmBtn.textContent = 'Solicitud confirmar ✓';
+      confirmBtn.textContent = 'Anfrage bestätigen ✓';
       confirmBtn.classList.add('copied');
       form.reset();
       pendingPayload = null;
       statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
       setTimeout(() => {
-        confirmBtn.textContent = 'Solicitud confirmar';
+        confirmBtn.textContent = 'Anfrage bestätigen';
         confirmBtn.classList.remove('copied');
       }, 3000);
     } catch (error) {
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
       statusBox.textContent = 'Fehler beim Speichern. Bitte kurz per WhatsApp schreiben.';
       statusBox.classList.add('error');
       statusBox.style.display = 'block';
-      confirmBtn.textContent = 'Solicitud confirmar';
+      confirmBtn.textContent = 'Anfrage bestätigen';
     } finally {
       confirmBtn.disabled = false;
       editBtn.disabled = false;
