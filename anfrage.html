@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print My Passion – Info &amp; Zahlung</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main class="poster-sheet">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    <header>
+      <svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 16 C44 26, 62 52, 72 82 C60 76, 42 54, 28 24 C27 20, 28 17, 30 16 Z" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
+        <line x1="31" y1="19" x2="70" y2="80" stroke="#111111" stroke-width="1.8"/>
+        <line x1="26" y1="78" x2="62" y2="34" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M60 36 L67 27 L73 32 L66 41 Z" fill="#111111"/>
+        <path d="M67 27 C71 21, 79 18, 82 20 C84 23, 79 30, 73 32 Z" stroke="#111111" stroke-width="2.8" fill="#ffffff" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="kicker">Handgemachte Shirts · München</div>
+      <h1>Print My Passion</h1>
+      <p class="tagline">
+        Deine Leidenschaft auf deinem Shirt. Vom Surfbrett bis in die Berge – handgefertigte Unikate mit Herz für Details.
+      </p>
+    </header>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="section-label">PayPal</span>
+        <span class="section-hint">1-Klick Kopieren</span>
+      </div>
+
+      <div class="data-box">
+        <div class="field-label">PayPal E-Mail</div>
+        <div id="paypal-email" class="field-value">rjvo06@gmail.com</div>
+      </div>
+
+      <button class="btn-primary" type="button" data-copy-target="paypal-email" data-default-label="PayPal kopieren" data-copied-label="Kopiert ✓">
+        PayPal kopieren
+      </button>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="section-label">Wunschgröße / Bestellung</span>
+        <span class="section-hint">Limitierte Auflage</span>
+      </div>
+
+      <a href="anfrage.html" class="btn-primary">
+        Wunschshirt &amp; Größe anfragen →
+      </a>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="section-label">Kontakt &amp; Social</span>
+        <span class="section-hint">Direkt öffnen</span>
+      </div>
+
+      <div class="social-grid">
+        <a href="https://instagram.com/printmypassion" target="_blank" rel="noopener" class="btn-outline">
+          <span class="title">Instagram</span>
+          <span class="sub">@printmypassion</span>
+        </a>
+        <a href="https://wa.me/491781093196" target="_blank" rel="noopener" class="btn-outline">
+          <span class="title">WhatsApp</span>
+          <span class="sub">+49 178 1093196</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="section-label">Überweisung</span>
+        <span class="section-hint">SEPA</span>
+      </div>
+
+      <div class="bank-list">
+        <div class="bank-row">
+          <div>
+            <div class="field-label">Empfänger</div>
+            <div id="bank-name" class="mono">Ramiro Vidales Ollarvides</div>
+          </div>
+          <button class="mini-copy" type="button" data-copy-target="bank-name" data-default-label="Kopieren" data-copied-label="Kopiert ✓">Kopieren</button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <div class="field-label">IBAN</div>
+            <div id="bank-iban" class="mono">DE31 7025 0150 0029 6806 18</div>
+          </div>
+          <button class="mini-copy" type="button" data-copy-target="bank-iban" data-default-label="Kopieren" data-copied-label="Kopiert ✓">Kopieren</button>
+        </div>
+
+        <div class="bank-row">
+          <div>
+            <div class="field-label">Bank</div>
+            <div id="bank-inst" class="mono">Kreissparkasse München Starnberg Ebersberg</div>
+          </div>
+          <button class="mini-copy" type="button" data-copy-target="bank-inst" data-default-label="Kopieren" data-copied-label="Kopiert ✓">Kopieren</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Danke für deinen Support · printmypassion.werksolutions.de
+    </footer>
+  </main>
+</body>
+</html>
