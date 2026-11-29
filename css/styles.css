@@ -256,7 +256,6 @@ h1 {
   color: var(--paper);
 }
 
-/* Formulario en anfrage.html */
 .form-box {
   border: 1.5px solid var(--border);
   padding: 13px;
@@ -324,6 +323,13 @@ h1 {
   border-bottom: 1px solid var(--subtle-border);
 }
 
+.summary-intro {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
 .summary-row {
   margin-bottom: 4px;
   line-height: 1.35;
@@ -340,6 +346,31 @@ h1 {
 .summary-val {
   font-weight: 600;
   word-break: break-word;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-secondary-outline {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-secondary-outline:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .back-link {
