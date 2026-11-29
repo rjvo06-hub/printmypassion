@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wunschshirt &amp; Größe – Print My Passion</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <script type="module" src="js/anfrage.js"></script>
+  <title>Solicitar talla y modelo – Print My Passion</title>
+  <link rel="stylesheet" href="css/styles.css?v=7">
+  <script type="module" src="js/anfrage.js?v=7"></script>
 </head>
 <body>
   <main class="poster-sheet">
@@ -14,7 +14,7 @@
     <span class="corner bl"></span>
     <span class="corner br"></span>
 
-    <a href="index.html" class="back-link">← Zurück zur Übersicht</a>
+    <a href="index.html" class="back-link">← Volver al inicio</a>
 
     <header>
       <svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -25,43 +25,28 @@
         <path d="M67 27 C71 21, 79 18, 82 20 C84 23, 79 30, 73 32 Z" stroke="#111111" stroke-width="2.8" fill="#ffffff" stroke-linejoin="round"/>
       </svg>
 
-      <div class="kicker">Handgemachte Shirts · München</div>
-      <h1>Wunschgröße</h1>
+      <div class="kicker">Camisetas artesanales · Múnich</div>
+      <h1>Pedir talla y modelo</h1>
       <p class="tagline">
-        Deine Größe war am Stand nicht mehr da? Trag deine Daten ein – ich drucke dein Shirt und schicke es dir zu.
+        ¿No estaba tu talla o modelo en el puesto? Pide aquí tu modelo y talla específica y te lo preparamos.
       </p>
     </header>
 
     <section class="section">
       <div class="section-head">
-        <span class="section-label">Bestellwunsch</span>
-        <span class="section-hint">Alle Felder optional</span>
+        <span class="section-label">Talla y modelo específico</span>
+        <span class="section-hint">Todos los campos son opcionales</span>
       </div>
 
       <form id="shirt-request-form" class="form-box">
-        <div>
-          <label class="field-label" for="req-name">Dein Name</label>
-          <input id="req-name" class="input-field" type="text" placeholder="Vor- und Nachname">
-        </div>
-
-        <div>
-          <label class="field-label" for="req-contact">WhatsApp / Instagram / E-Mail</label>
-          <input id="req-contact" class="input-field" type="text" placeholder="z. B. +49 178... oder @deinprofil">
-        </div>
-
-        <div>
-          <label class="field-label" for="req-address">Lieferadresse (Straße, Nr., PLZ, Ort)</label>
-          <input id="req-address" class="input-field" type="text" placeholder="z. B. Musterstraße 12, 80331 München">
-        </div>
-
         <div class="form-row-2">
           <div>
-            <label class="field-label" for="req-motif">Motiv / Leidenschaft</label>
-            <input id="req-motif" class="input-field" type="text" placeholder="z. B. Eisbachwelle">
+            <label class="field-label" for="req-motif">Modelo / diseño específico</label>
+            <input id="req-motif" class="input-field" type="text" placeholder="Ej. Eisbachwelle, tabla de surf, hormiga...">
           </div>
 
           <div>
-            <label class="field-label" for="req-size">Größe</label>
+            <label class="field-label" for="req-size">Talla específica</label>
             <select id="req-size" class="select-field">
               <option value="" selected>—</option>
               <option value="XS">XS</option>
@@ -75,32 +60,47 @@
         </div>
 
         <div>
-          <label class="field-label" for="req-notes">Farbe / Wunsch</label>
-          <textarea id="req-notes" class="textarea-field" placeholder="z. B. Weißes Bio-Shirt oder eigenes Motiv..."></textarea>
+          <label class="field-label" for="req-name">Tu nombre</label>
+          <input id="req-name" class="input-field" type="text" placeholder="Nombre y apellido">
+        </div>
+
+        <div>
+          <label class="field-label" for="req-contact">WhatsApp / Instagram / Correo</label>
+          <input id="req-contact" class="input-field" type="text" placeholder="Ej. +49 178... o @tuusuario">
+        </div>
+
+        <div>
+          <label class="field-label" for="req-address">Dirección de envío (calle, número, CP, ciudad)</label>
+          <input id="req-address" class="input-field" type="text" placeholder="Ej. Musterstraße 12, 80331 Múnich">
+        </div>
+
+        <div>
+          <label class="field-label" for="req-notes">Color o preferencia extra</label>
+          <textarea id="req-notes" class="textarea-field" placeholder="Ej. Camiseta blanca de algodón orgánico..."></textarea>
         </div>
 
         <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
 
         <button id="submit-req-btn" class="btn-primary" type="submit">
-          Anfrage prüfen
+          Revisar solicitud
         </button>
       </form>
 
       <div class="return-box">
         <a href="anfragen-liste.html" class="btn-secondary-outline btn-link-block">
-          Anfragen-Liste öffnen →
+          Ver listado de solicitudes →
         </a>
       </div>
 
       <div class="return-box">
         <a href="index.html" class="btn-secondary-outline btn-link-block">
-          ← Zurück zur Übersicht
+          ← Volver al inicio
         </a>
       </div>
     </section>
 
     <footer>
-      Danke für deinen Support · printmypassion.werksolutions.de
+      Gracias por tu apoyo · printmypassion.werksolutions.de
     </footer>
   </main>
 </body>
