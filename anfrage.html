@@ -17,6 +17,14 @@
     <a href="index.html" class="back-link">← Zurück zur Übersicht</a>
 
     <header>
+      <svg class="emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 16 C44 26, 62 52, 72 82 C60 76, 42 54, 28 24 C27 20, 28 17, 30 16 Z" stroke="#111111" stroke-width="3.2" stroke-linejoin="round" fill="#ffffff"/>
+        <line x1="31" y1="19" x2="70" y2="80" stroke="#111111" stroke-width="1.8"/>
+        <line x1="26" y1="78" x2="62" y2="34" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M60 36 L67 27 L73 32 L66 41 Z" fill="#111111"/>
+        <path d="M67 27 C71 21, 79 18, 82 20 C84 23, 79 30, 73 32 Z" stroke="#111111" stroke-width="2.8" fill="#ffffff" stroke-linejoin="round"/>
+      </svg>
+
       <div class="kicker">Handgemachte Shirts · München</div>
       <h1>Wunschgröße</h1>
       <p class="tagline">
@@ -27,37 +35,38 @@
     <section class="section">
       <div class="section-head">
         <span class="section-label">Bestellwunsch</span>
-        <span class="section-hint">Versand wenn fertig</span>
+        <span class="section-hint">Alle Felder optional</span>
       </div>
 
       <form id="shirt-request-form" class="form-box">
         <div>
           <label class="field-label" for="req-name">Dein Name</label>
-          <input id="req-name" class="input-field" type="text" placeholder="Vor- und Nachname" required>
+          <input id="req-name" class="input-field" type="text" placeholder="Vor- und Nachname">
         </div>
 
         <div>
           <label class="field-label" for="req-contact">WhatsApp / Instagram / E-Mail</label>
-          <input id="req-contact" class="input-field" type="text" placeholder="z. B. +49 178... oder @deinprofil" required>
+          <input id="req-contact" class="input-field" type="text" placeholder="z. B. +49 178... oder @deinprofil">
         </div>
 
         <div>
           <label class="field-label" for="req-address">Lieferadresse (Straße, Nr., PLZ, Ort)</label>
-          <input id="req-address" class="input-field" type="text" placeholder="z. B. Musterstraße 12, 80331 München" required>
+          <input id="req-address" class="input-field" type="text" placeholder="z. B. Musterstraße 12, 80331 München">
         </div>
 
         <div class="form-row-2">
           <div>
             <label class="field-label" for="req-motif">Motiv / Leidenschaft</label>
-            <input id="req-motif" class="input-field" type="text" placeholder="z. B. Eisbachwelle" required>
+            <input id="req-motif" class="input-field" type="text" placeholder="z. B. Eisbachwelle">
           </div>
 
           <div>
             <label class="field-label" for="req-size">Größe</label>
-            <select id="req-size" class="select-field" required>
+            <select id="req-size" class="select-field">
+              <option value="" selected>—</option>
               <option value="XS">XS</option>
               <option value="S">S</option>
-              <option value="M" selected>M</option>
+              <option value="M">M</option>
               <option value="L">L</option>
               <option value="XL">XL</option>
               <option value="XXL">XXL</option>
@@ -66,7 +75,7 @@
         </div>
 
         <div>
-          <label class="field-label" for="req-notes">Farbe / Wunsch (optional)</label>
+          <label class="field-label" for="req-notes">Farbe / Wunsch</label>
           <textarea id="req-notes" class="textarea-field" placeholder="z. B. Weißes Bio-Shirt oder eigenes Motiv..."></textarea>
         </div>
 
