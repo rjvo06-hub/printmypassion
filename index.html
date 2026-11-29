@@ -12,6 +12,7 @@
       --muted: #5e5e5e;
       --accent: #111111;
       --paypal: #0070ba;
+      --whatsapp: #1b7f44;
       --ok: #1b7f44;
       --border: #e1dfd6;
     }
@@ -113,6 +114,11 @@
       border: none;
       cursor: pointer;
       transition: background-color 0.15s ease, transform 0.1s ease;
+      margin-bottom: 10px;
+    }
+
+    .btn:last-child {
+      margin-bottom: 0;
     }
 
     .btn:active {
@@ -122,11 +128,15 @@
     .btn-paypal-copy {
       background: var(--paypal);
       color: #ffffff;
-      margin-bottom: 10px;
     }
 
     .btn-paypal-copy.copied {
       background: var(--ok);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
     }
 
     .btn-insta {
@@ -191,9 +201,9 @@
       </p>
     </section>
 
-    <!-- PayPal kopieren & Instagram -->
+    <!-- PayPal kopieren, WhatsApp & Instagram -->
     <section class="card">
-      <div class="section-title">PayPal &amp; Instagram</div>
+      <div class="section-title">PayPal, WhatsApp &amp; Instagram</div>
 
       <div class="info-box">
         <div class="info-label">PayPal E-Mail</div>
@@ -204,14 +214,28 @@
         PayPal kopieren
       </button>
 
-      <a href="https://instagram.com/printmypassion.de" target="_blank" rel="noopener" class="btn btn-insta">
-        @printmypassion.de auf Instagram
+      <a href="https://wa.me/491781093196" target="_blank" rel="noopener" class="btn btn-whatsapp">
+        WhatsApp (+49 178 1093196)
+      </a>
+
+      <a href="https://instagram.com/printmypassion" target="_blank" rel="noopener" class="btn btn-insta">
+        @printmypassion auf Instagram
       </a>
     </section>
 
     <!-- Persönliche Daten & Bankverbindung -->
     <section class="card">
       <div class="section-title">Persönliche Daten &amp; Überweisung</div>
+
+      <div class="row">
+        <div>
+          <div class="info-label">WhatsApp Nummer</div>
+          <div id="person-whatsapp" class="mono">+49 178 1093196</div>
+        </div>
+        <button class="copy-btn" type="button" onclick="copyValue('person-whatsapp', this, 'Kopieren', 'Kopiert ✓')">
+          Kopieren
+        </button>
+      </div>
 
       <div class="row">
         <div>
